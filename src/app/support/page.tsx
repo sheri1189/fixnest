@@ -23,7 +23,7 @@ export default function Support() {
       </div>
 
       <Sec id="delete" title="Delete your account">
-        <div className="flex items-start gap-3 rounded-2xl border border-line bg-white/[0.03] p-5">
+        <div className="flex items-start gap-3 rounded-2xl border border-line bg-ink-2 p-5">
           <Trash2 className="mt-1 h-5 w-5 shrink-0 text-red" aria-hidden />
           <p>Deleting your account removes it and the data stored with it. This cannot be undone.</p>
         </div>

@@ -15,7 +15,7 @@ export default function BlogIndex() {
     <div className="min-h-screen bg-ink text-text">
       <SiteHeader />
       <main>
-        <section className="grain relative overflow-hidden px-5 pb-10 pt-36">
+        <section className="relative overflow-hidden px-5 pb-10 pt-36">
           <div className="pointer-events-none absolute -right-32 -top-10 h-[480px] w-[480px] glow-amber opacity-50" aria-hidden />
           <div className="relative mx-auto max-w-6xl">
             <Reveal>

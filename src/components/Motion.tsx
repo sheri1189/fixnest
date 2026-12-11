@@ -49,7 +49,7 @@ export function ScrollBar() {
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  return <div className="fixed inset-x-0 top-0 z-[60] h-[2px]" aria-hidden><div ref={ref} className="h-full origin-left scale-x-0 bg-gradient-to-r from-amber to-[#ff7a3c]" /></div>;
+  return <div className="fixed inset-x-0 top-0 z-[60] h-[2px]" aria-hidden><div ref={ref} className="h-full origin-left scale-x-0 bg-amber" /></div>;
 }
 
 

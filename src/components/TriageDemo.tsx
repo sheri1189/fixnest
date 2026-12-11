@@ -16,7 +16,7 @@ const TONE: Record<Urgency, { label: string; cls: string }> = {
   emergency: { label: 'Emergency', cls: 'bg-red/15 text-red' },
   urgent: { label: 'Urgent', cls: 'bg-teal/15 text-teal' },
   normal: { label: 'Normal', cls: 'bg-amber/15 text-amber' },
-  low: { label: 'Low', cls: 'bg-white/10 text-soft' },
+  low: { label: 'Low', cls: 'bg-ink-4 text-soft' },
 };
 
 export function TriageDemo() {
@@ -51,12 +51,12 @@ export function TriageDemo() {
 
   return (
     <div ref={root} className="glass-strong relative overflow-hidden p-4 sm:p-6 lg:p-8">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 glow-amber" aria-hidden />
+      
 
       <div className="no-scrollbar relative -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Demo examples">
         {['Gas smell', 'Leaking sink', 'AC down', 'Minor repair', 'Sparking outlet'].map((c, i) => (
           <button key={c} role="tab" aria-selected={i === idx} onClick={() => { setAuto(false); setIdx(i); setText(EXAMPLES[i]); }}
-            className={clsx('shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition', i === idx ? 'border-amber bg-amber text-[#04150d]' : 'border-line-2 text-soft hover:border-amber/60 hover:text-text')}>
+            className={clsx('shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition', i === idx ? 'border-amber bg-amber text-white' : 'border-line-2 text-soft hover:border-amber/60 hover:text-text')}>
             {c}
           </button>
         ))}
@@ -64,7 +64,7 @@ export function TriageDemo() {
 
       <div className="relative mt-6 grid gap-5 lg:grid-cols-2">
         {/* tenant writes */}
-        <div className="rounded-3xl border border-line bg-ink/60 p-5 sm:p-7">
+        <div className="rounded-3xl border border-line bg-ink-2 p-5 sm:p-7">
           <p className="eyebrow flex items-center gap-2"><MessageSquareText className="h-3.5 w-3.5" aria-hidden /> A tenant writes</p>
           <label className="sr-only" htmlFor="demo-text">Describe a maintenance problem</label>
           <textarea id="demo-text" value={text} rows={4} maxLength={220}
@@ -76,7 +76,7 @@ export function TriageDemo() {
         </div>
 
         {/* fixnest does */}
-        <div className="rounded-3xl border border-line bg-ink/60 p-5 sm:p-7">
+        <div className="rounded-3xl border border-line bg-ink-2 p-5 sm:p-7">
           <p className="eyebrow flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" aria-hidden /> FixNest does</p>
           <div className="mt-5 min-h-[15rem]" aria-live="polite">
             {!res && <p className="text-sm text-faint">Waiting for a message…</p>}

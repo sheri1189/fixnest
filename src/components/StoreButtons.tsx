@@ -20,11 +20,11 @@ function Btn({ href, store, icon }: { href: string; store: string; icon: React.R
       href={ready ? href : '#download'}
       {...(ready ? { rel: 'noopener', target: '_blank' } : {})}
       aria-label={ready ? `Get FixNest on ${store}` : `${store}: coming soon`}
-      className="btn-ghost group relative inline-flex items-center gap-2.5 rounded-full px-5 py-3"
+      className="btn-ghost group relative inline-flex items-center gap-2.5 rounded-xl px-5 py-3"
     >
       <span className="h-6 w-6 shrink-0">{icon}</span>
       <span className="text-[0.95rem] font-bold">{store}</span>
-      {!ready && <span className="absolute -right-1.5 -top-2 rounded-full bg-amber px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#04150d]">Soon</span>}
+      {!ready && <span className="absolute -right-1.5 -top-2 rounded-full bg-teal px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">Soon</span>}
     </a>
   );
 }

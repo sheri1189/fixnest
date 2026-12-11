@@ -5,7 +5,7 @@ export type QA = { q: string; a: string };
 export function Faq({ items, tone = 'dark' }: { items: QA[]; tone?: 'dark' | 'paper' }) {
   const paper = tone === 'paper';
   return (
-    <div className={paper ? 'divide-y divide-cream-line rounded-3xl border border-cream-line bg-white/60' : 'divide-y divide-line rounded-3xl border border-line bg-white/[0.02]'}>
+    <div className={paper ? 'divide-y divide-cream-line rounded-3xl border border-cream-line bg-white/60' : 'divide-y divide-line rounded-3xl border border-line bg-ink-3'}>
       {items.map((x, i) => (
         <details key={x.q} className="faq group px-5 sm:px-7" {...(i === 0 ? { open: true } : {})}>
           <summary className="flex items-center justify-between gap-4 py-5 text-left">

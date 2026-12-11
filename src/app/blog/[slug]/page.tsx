@@ -40,7 +40,7 @@ function Body({ b }: { b: Block }) {
     case 'table': return (
       <div className="scroll-thin mt-7 overflow-x-auto rounded-2xl border border-line">
         <table className="w-full min-w-[480px] border-collapse text-left text-sm">
-          <thead><tr className="bg-white/[0.05]">{b.head.map((h, i) => <th key={i} scope="col" className="px-4 py-3 font-bold">{h}</th>)}</tr></thead>
+          <thead><tr className="bg-ink-2">{b.head.map((h, i) => <th key={i} scope="col" className="px-4 py-3 font-bold">{h}</th>)}</tr></thead>
           <tbody>{b.rows.map((r, i) => <tr key={i} className="border-t border-line">{r.map((c, j) => j === 0 ? <th key={j} scope="row" className="px-4 py-3 font-bold">{c}</th> : <td key={j} className="px-4 py-3 text-soft">{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
@@ -68,7 +68,7 @@ export default async function BlogPost({ params }: Props) {
       <SiteHeader />
       <main>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-        <section className="grain relative overflow-hidden px-5 pb-12 pt-32">
+        <section className="relative overflow-hidden px-5 pb-12 pt-32">
           <div className="pointer-events-none absolute -right-40 -top-20 h-[460px] w-[460px] glow-amber opacity-50" aria-hidden />
           <div className="relative mx-auto max-w-3xl">
             <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-amber hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden /> All articles</Link>
@@ -97,10 +97,10 @@ export default async function BlogPost({ params }: Props) {
 
             <div>{post.body.map((b, i) => <Body key={i} b={b} />)}</div>
 
-            <div className="mt-14 flex gap-3 rounded-2xl border border-line bg-white/[0.03] p-4 text-sm text-muted"><AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-faint" aria-hidden /><p>{GENERAL_NOTE}</p></div>
+            <div className="mt-14 flex gap-3 rounded-2xl border border-line bg-ink-2 p-4 text-sm text-muted"><AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-faint" aria-hidden /><p>{GENERAL_NOTE}</p></div>
 
-            <div className="grain relative mt-14 overflow-hidden rounded-3xl border border-line-2 bg-gradient-to-br from-[#0f3b2a] to-ink-3 p-8 text-center sm:p-10">
-              <h2 className="text-2xl font-extrabold sm:text-3xl">Log it by saying it</h2>
+            <div className="relative mt-14 overflow-hidden band-dark rounded-3xl p-8 text-center sm:p-10">
+              <h2 className="text-2xl font-extrabold sm:text-3xl">Fix it faster</h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-soft">FixNest turns a tenant’s message into a triaged request, assigns the right technician and keeps everyone on the same timeline.</p>
               <StoreButtons className="mt-7 justify-center" />
             </div>

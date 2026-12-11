@@ -14,7 +14,7 @@ export function BlogGrid({ posts }: { posts: Post[] }) {
       <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1" role="tablist" aria-label="Filter articles">
         {['All', ...CATEGORIES].map((c) => (
           <button key={c} role="tab" aria-selected={c === cat} onClick={() => setCat(c)}
-            className={clsx('shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition', c === cat ? 'border-amber bg-amber text-[#04150d]' : 'border-line-2 text-soft hover:border-amber/60 hover:text-text')}>{c}</button>
+            className={clsx('shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition', c === cat ? 'border-amber bg-amber text-white' : 'border-line-2 text-soft hover:border-amber/60 hover:text-text')}>{c}</button>
         ))}
       </div>
 
@@ -27,7 +27,7 @@ export function BlogGrid({ posts }: { posts: Post[] }) {
           </div>
           <div className="flex items-center justify-between text-sm text-muted lg:flex-col lg:items-end lg:gap-8">
             <span>{fmtPostDate(lead.date)} · {lead.minutes} min read</span>
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-amber text-[#04150d] transition group-hover:rotate-45"><ArrowUpRight className="h-5 w-5" aria-hidden /></span>
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-amber text-white transition group-hover:rotate-45"><ArrowUpRight className="h-5 w-5" aria-hidden /></span>
           </div>
         </Link>
       )}

@@ -1,15 +1,15 @@
 'use client';
-import { Menu, Wrench, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { SITE } from '@/lib/site';
 import { Logo } from './Logo';
-import { ScrollBar, Spotlight } from './Motion';
+import { ScrollBar } from './Motion';
 
 const NAV = [
   { href: '/#how', label: 'How it works' },
-  { href: '/#features', label: 'Features' },
-  { href: '/#roles', label: 'Who it is for' },
+  { href: '/#product', label: 'Product' },
+  { href: '/#control', label: 'Control' },
   { href: '/blog', label: 'Blog' },
   { href: '/#faq', label: 'FAQ' },
 ];
@@ -31,15 +31,14 @@ export function SiteHeader() {
   return (
     <>
       <ScrollBar />
-      <Spotlight />
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${stuck || open ? 'border-b border-line bg-ink/80 backdrop-blur-xl' : 'border-b border-transparent'}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${stuck || open ? 'border-b border-line bg-ink/85 backdrop-blur-xl' : 'border-b border-transparent'}`}>
         <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-5">
           <Link href="/" aria-label="FixNest home" onClick={() => setOpen(false)}><Logo /></Link>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-            {NAV.map((n) => <Link key={n.href} href={n.href} className="rounded-full px-4 py-2 text-sm font-semibold text-soft transition hover:bg-white/5 hover:text-text">{n.label}</Link>)}
+            {NAV.map((n) => <Link key={n.href} href={n.href} className="rounded-full px-4 py-2 text-sm font-semibold text-soft transition hover:bg-ink-2 hover:text-text">{n.label}</Link>)}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/#download" className="btn-amber hidden h-11 items-center gap-2 rounded-full px-5 text-sm sm:inline-flex"><Wrench className="h-4 w-4" aria-hidden /> Get FixNest</Link>
+            <Link href="/#download" className="btn-amber hidden h-11 items-center gap-2 rounded-full px-5 text-sm sm:inline-flex">Get the app</Link>
             <button onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full border border-line-2 lg:hidden">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -48,9 +47,9 @@ export function SiteHeader() {
         {open && (
           <nav className="mx-auto max-w-6xl border-t border-line bg-ink px-5 pb-8 pt-4 lg:hidden" aria-label="Mobile">
             <ul className="space-y-1">
-              {NAV.map((n) => <li key={n.href}><Link href={n.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3.5 text-lg font-semibold text-soft hover:bg-white/5">{n.label}</Link></li>)}
+              {NAV.map((n) => <li key={n.href}><Link href={n.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3.5 text-lg font-semibold text-soft hover:bg-ink-2">{n.label}</Link></li>)}
             </ul>
-            <Link href="/#download" onClick={() => setOpen(false)} className="btn-amber mt-5 flex h-13 w-full items-center justify-center gap-2 rounded-full py-3.5 text-base"><Wrench className="h-5 w-5" aria-hidden /> Get FixNest</Link>
+            <Link href="/#download" onClick={() => setOpen(false)} className="btn-amber mt-5 flex h-13 w-full items-center justify-center gap-2 rounded-full py-3.5 text-base">Get the app</Link>
           </nav>
         )}
       </header>
